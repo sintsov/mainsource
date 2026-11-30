@@ -8,6 +8,7 @@ export const company = {
   legal: { entityName: 'MAINSOURCE DOO', location: 'Budva, Montenegro', registrationNumber: '51042801', taxNumber: '03448762' },
 } as const
 
+// Montenegrin uses /me/ in public URLs; its language tag (including for captions) is cnr.
 export type Locale = 'en' | 'cnr'
 export type PagePath = '/' | '/work/verdura' | '/privacy' | '/404'
 export const routes = {
@@ -31,32 +32,32 @@ export const routes = {
     description:
       'This page could not be found. Return to MainSource to explore practical AI and software solutions for your business.',
   },
-  '/cnr': {
+  '/me': {
     title: 'MainSource — Softver i vještačka inteligencija u Crnoj Gori',
     description:
       'MainSource u Tivtu razvija digitalne proizvode, poslovne alate i rješenja zasnovana na vještačkoj inteligenciji za preduzeća u Crnoj Gori i inostranstvu.',
   },
-  '/cnr/work/verdura': {
+  '/me/work/verdura': {
     title: 'Verdura online — Aplikacija za naručivanje namirnica | MainSource',
     description:
       'Kako smo jednoj prodavnici u Tivtu pojednostavili naručivanje namirnica. Pogledajte aplikaciju Verdura online i pronađite je u prodavnicama aplikacija.',
   },
-  '/cnr/privacy': {
+  '/me/privacy': {
     title: 'Politika privatnosti — MainSource',
     description:
       'Kako MainSource postupa kada nam se obratite, šta sajt čuva u pregledaču i kako Cloudflare isporučuje sadržaj javnog sajta.',
   },
-  '/cnr/404': {
+  '/me/404': {
     title: 'Stranica nije pronađena — MainSource',
     description:
       'Stranica koju tražite nije pronađena. Vratite se na početnu stranicu i saznajte kako vam MainSource može pomoći.',
   },
 } as const
 export type Route = keyof typeof routes
-export const localeOf = (route: Route): Locale => (route === '/cnr' || route.startsWith('/cnr/') ? 'cnr' : 'en')
-export const pageOf = (route: Route): PagePath => (route.replace(/^\/cnr(?=\/|$)/, '') || '/') as PagePath
+export const localeOf = (route: Route): Locale => (route === '/me' || route.startsWith('/me/') ? 'cnr' : 'en')
+export const pageOf = (route: Route): PagePath => (route.replace(/^\/me(?=\/|$)/, '') || '/') as PagePath
 export const localizedRoute = (page: PagePath, locale: Locale): Route =>
-  locale === 'en' ? page : page === '/' ? '/cnr' : `/cnr${page}`
+  locale === 'en' ? page : page === '/' ? '/me' : `/me${page}`
 export const basePath = import.meta.env.BASE_URL
 export const asset = (path: string) => `${basePath}${path.replace(/^\//, '')}`
 export function pageHref(page: PagePath, locale: Locale = 'en') {
@@ -76,5 +77,5 @@ export function routeFromPath(pathname: string): Route {
       .replace(/\/index\.html$/, '/')
       .replace(/\/404\.html$/, '/404')
       .replace(/\/+$/, '') || '/'
-  return Object.hasOwn(routes, path) ? (path as Route) : path.startsWith('/cnr/') ? '/cnr/404' : '/404'
+  return Object.hasOwn(routes, path) ? (path as Route) : path.startsWith('/me/') ? '/me/404' : '/404'
 }

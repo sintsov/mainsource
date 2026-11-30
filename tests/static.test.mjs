@@ -131,10 +131,10 @@ for (const page of documents) {
       return
     }
     assert.deepEqual(canonical(page.html), [page.url.href])
-    const neutral = page.path.replace(/^cnr\//, '')
+    const neutral = page.path.replace(/^me\//, '')
     const alternates = tags(page.html,'link').map(t => t.attributes).filter(a => a.rel === 'alternate')
     assert.equal(alternates.length, 3)
-    assert.deepEqual(Object.fromEntries(alternates.map(a => [a.hreflang,a.href])), { en: siteUrl + neutral, cnr: siteUrl + 'cnr/' + neutral, 'x-default': siteUrl + neutral })
+    assert.deepEqual(Object.fromEntries(alternates.map(a => [a.hreflang,a.href])), { en: siteUrl + neutral, cnr: siteUrl + 'me/' + neutral, 'x-default': siteUrl + neutral })
     assert.equal(meta(page.html,'og:locale'), page.locale === 'en' ? 'en_GB' : 'cnr_ME')
     assert.equal(meta(page.html, 'robots'), 'index, follow')
     assert.equal(meta(page.html, 'og:type'), 'website')
@@ -187,7 +187,7 @@ test('sitemap and robots list the actual deployment and omit the 404 page', () =
   assert.deepEqual(locations.sort(), publicPages.map((page) => page.url.href).sort())
   assert.equal(new Set(locations).size, locations.length)
   assert.ok(!locations.includes(`${siteUrl}404/`) && !locations.includes(`${siteUrl}404.html`), 'The error page must not be indexed')
-  for (const route of ['terms', 'data-deletion']) {
+  for (const route of ['terms', 'data-deletion', 'cnr']) {
     assert.equal(existsSync(join(dist, route)), false, `Removed /${route}/ must not remain in the build`)
     assert.ok(!locations.some((location) => location.includes(`/${route}/`)))
   }

@@ -23,20 +23,20 @@
       "route": "/404", "path": "404.html", "file": "404.html", "locale": "en", "title": "Page Not Found — MainSource", "heading": "This page isn’t here.", "content": ["404 / A little off course", "Back to MainSource"], "subjects": []
     },
     {
-      "route": "/cnr", "path": "cnr/", "file": "cnr/index.html", "locale": "cnr",
+      "route": "/me", "path": "me/", "file": "me/index.html", "locale": "cnr",
       "title": "MainSource — Softver i vještačka inteligencija u Crnoj Gori", "heading": "Tehnologija za konkretne poslovne izazove.",
       "content": ["AI i automatizacija", "Digitalni proizvodi", "Poslovni alati", "Tehnološka strategija", "Kako pomažemo", "Savjetovanje", "Istraživanje", "Realizacija", "Verdura online", "Jednostavnije naručivanje namirnica iz lokalne prodavnice.", "Podrška lokalnim preduzećima u Crnoj Gori", "U novembru 2026. godine", "Pogledajte na Instagramu", "Javite nam se", "+382 68 142 091"], "subjects": ["Razgovor o poslovnom izazovu", "Upit o radionici ili digitalnoj klinici"]
     },
     {
-      "route": "/cnr/work/verdura", "path": "cnr/work/verdura/", "file": "cnr/work/verdura/index.html", "locale": "cnr",
+      "route": "/me/work/verdura", "path": "me/work/verdura/", "file": "me/work/verdura/index.html", "locale": "cnr",
       "title": "Verdura online — Aplikacija za naručivanje namirnica | MainSource", "heading": "Verdura online", "content": ["Nazad na priče o uspjehu", "Jednostavnije naručivanje namirnica iz lokalne prodavnice.", "Probni prikazi na engleskom", "plate pri preuzimanju"], "subjects": []
     },
     {
-      "route": "/cnr/privacy", "path": "cnr/privacy/", "file": "cnr/privacy/index.html", "locale": "cnr",
+      "route": "/me/privacy", "path": "me/privacy/", "file": "me/privacy/index.html", "locale": "cnr",
       "title": "Politika privatnosti — MainSource", "heading": "Politika privatnosti", "content": ["MainSource vodi ovaj sajt radi informisanja o kompaniji.", "Sajt nema korisničke naloge. Kôd sajta koji održava MainSource ne postavlja kolačiće za praćenje niti u pregledaču čuva vaš izbor jezika ili istoriju gledanja snimka.", "Cloudflare isporučuje sadržaj javnog sajta. Stranice koje isporučuje uključuju skriptu Cloudflare Insights, a HTTP odgovori sadrže zaglavlja NEL i Report-To koja pregledači mogu koristiti za slanje izvještaja o mrežnim greškama.", "Ako nam se obratite direktno mejlom, putem WhatsAppa ili drugim kanalom komunikacije, podatke koje nam dostavite možemo obraditi isključivo kako bismo odgovorili na vaš zahtjev.", "Ne prodajemo lične podatke trećim licima.", "Za pitanja o privatnosti pišite nam na: hello@mainsource.me", "Posljednje ažuriranje: novembar 2026."], "subjects": ["Pitanje o privatnosti"]
     },
     {
-      "route": "/cnr/404", "path": "cnr/404.html", "file": "cnr/404.html", "locale": "cnr", "title": "Stranica nije pronađena — MainSource", "heading": "Ova stranica ne postoji.", "content": ["404 / Pogrešna adresa", "Nazad na početnu"], "subjects": []
+      "route": "/me/404", "path": "me/404.html", "file": "me/404.html", "locale": "cnr", "title": "Stranica nije pronađena — MainSource", "heading": "Ova stranica ne postoji.", "content": ["404 / Pogrešna adresa", "Nazad na početnu"], "subjects": []
     }
   ]
 }

@@ -8,8 +8,8 @@ const root = document.getElementById('root')!
 const renderedRoute = root.dataset.route
 const requestedRoute = routeFromPath(window.location.pathname)
 // Pages always serves one root 404 document. Keep its native language link for no-JS
-// visitors; for a missing /cnr/ URL, enhance the error in place, without redirecting.
-const localizedError = renderedRoute === '/404' && requestedRoute === '/cnr/404'
+// visitors; for a missing /me/ URL, enhance the error in place, without redirecting.
+const localizedError = renderedRoute === '/404' && requestedRoute === '/me/404'
 const route = !localizedError && renderedRoute && Object.hasOwn(routes, renderedRoute) ? (renderedRoute as Route) : requestedRoute
 if (import.meta.env.DEV || localizedError) {
   root.dataset.route = route

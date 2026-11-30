@@ -150,8 +150,20 @@ for (const expected of fixtures.pages) {
   })
 }
 
+test('Montenegrin directory URLs keep the language tag on direct visits and refreshes', async ({ page }) => {
+  for (const path of ['me', 'me/privacy', 'me/work/verdura']) {
+    const url = localUrl(`${path}/?preview=1`)
+    expect((await page.goto(localUrl(`${path}?preview=1`)))?.status()).toBe(200)
+    await expect(page).toHaveURL(url)
+    expect((await page.reload())?.status()).toBe(200)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'cnr')
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${build.siteUrl}${path}/`)
+    await expect(page.locator('link[rel="alternate"][hreflang="cnr"]')).toHaveAttribute('href', `${build.siteUrl}${path}/`)
+  }
+})
+
 test('unknown nested URLs return a real 404 with a working home link', async ({ page, request, runtimeChecks }) => {
-  for (const path of ['not-a-real-route/deep/link/', 'privacy/not-a-page/', 'terms/', 'data-deletion/', 'terms/index.html', 'data-deletion/index.html']) {
+  for (const path of ['not-a-real-route/deep/link/', 'privacy/not-a-page/', 'terms/', 'data-deletion/', 'terms/index.html', 'data-deletion/index.html', 'cnr/', 'cnr/privacy/', 'cnr/work/verdura/', 'cnr/404.html']) {
     const url = localUrl(path)
     const response = await request.get(url)
     expect(response.status(), url).toBe(404)
@@ -171,7 +183,7 @@ test('unknown nested URLs return a real 404 with a working home link', async ({ 
   await expect(page).toHaveURL(localUrl())
   await expect(page.locator('#root')).toHaveAttribute('data-route', '/')
 
-  const missingCnr = localUrl('cnr/not-a-real-route/')
+  const missingCnr = localUrl('me/not-a-real-route/')
   runtimeChecks.expected404s.add(missingCnr)
   expect((await page.goto(missingCnr))?.status()).toBe(404)
   await expect(page.locator('html')).toHaveAttribute('lang','cnr')
@@ -376,13 +388,13 @@ test.describe('native language links', () => {
   test('English is the default and both languages keep page and section without scripts', async ({ page }) => {
     await visit(page)
     await expect(page.locator('html')).toHaveAttribute('lang','en')
-    for (const path of ['#work','#community','#contact','#how-we-help','#how-we-work','privacy/','work/verdura/']) {
+    for (const path of ['', '#work', '#community', '#contact', '#how-we-help', '#how-we-work', 'privacy/', 'work/verdura/', '404.html']) {
       // A fragment-only navigation is same-document, so it has no HTTP response.
       await page.goto(localUrl(path))
       const switchTo = page.getByRole('navigation', { name: 'Language' }).getByRole('link', { name: 'Crnogorski' })
-      await expect(switchTo).toHaveAttribute('href', `${build.basePath}cnr/${path}`)
+      await expect(switchTo).toHaveAttribute('href', `${build.basePath}me/${path}`)
       await switchTo.focus(); await page.keyboard.press('Enter')
-      await expect(page).toHaveURL(localUrl(`cnr/${path}`)); await expect(page.locator('html')).toHaveAttribute('lang','cnr')
+      await expect(page).toHaveURL(localUrl(`me/${path}`)); await expect(page.locator('html')).toHaveAttribute('lang','cnr')
       const back = page.getByRole('navigation', { name: 'Jezik' }).getByRole('link', { name: 'EN',exact:true })
       await expect(back).toHaveAttribute('href', `${build.basePath}${path}`)
       if (path === '#community') {
@@ -404,7 +416,7 @@ for (const lang of ['en','cnr'] as const) {
       if (new URL(route.request().url()).origin === serverOrigin) return route.continue()
       requests.push(route.request().url()); return route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Offline link check</title>' })
     })
-    await visit(page, lang === 'en' ? '' : 'cnr/')
+    await visit(page, lang === 'en' ? '' : 'me/')
     const work = page.getByRole('region', { name: lang === 'en' ? 'Success Stories' : 'Priče o uspjehu' })
     const sectionTitle = work.getByRole('heading', { level: 2, name: lang === 'en' ? 'Success Stories' : 'Priče o uspjehu', exact: true })
     await expect(sectionTitle).toBeVisible()
@@ -418,7 +430,7 @@ for (const lang of ['en','cnr'] as const) {
     await expect(work.getByRole('heading',{level:3, name:'Verdura online'})).toBeVisible()
     await expect(work.locator('a[href^="https://apps.apple.com/"]')).toHaveAttribute('href','https://apps.apple.com/ru/app/verdura-online/id6816469055')
     await expect(work.locator('a[href^="https://play.google.com/"]')).toHaveAttribute('href','https://play.google.com/store/apps/details?id=online.verdura.app')
-    await expect(page.locator(`a[href="${build.basePath}${lang === 'cnr' ? 'cnr/' : ''}work/verdura/"]`)).toHaveCount(0)
+    await expect(page.locator(`a[href="${build.basePath}${lang === 'cnr' ? 'me/' : ''}work/verdura/"]`)).toHaveCount(0)
     await expect(page.locator('body')).not.toContainText(/Featured project|Project permalink/i)
     const help = page.locator('#how-we-work > #how-we-help')
     // Check rendered text too: the previous numeric prefix was aria-hidden.
